@@ -48,15 +48,67 @@
 .tk-to strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .tk-line { position: relative; height: 26px; }
-.tk-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #cfcbe6; }
-.tk-line::after { content: ""; position: absolute; right: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(249, 115, 22, .18); }
+/* sleepers: the dashed track drifts backwards, so the line feels like it's moving */
+.tk-line::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  background: repeating-linear-gradient(90deg, #cfcbe6 0 8px, transparent 8px 14px);
+  animation: tkSleepers 1.2s linear infinite;
+}
+@keyframes tkSleepers { to { background-position: -14px 0; } }
+/* origin station */
+.tk-line::after { content: ""; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--indigo); box-shadow: 0 0 0 4px rgba(79, 70, 229, .16); }
+/* the part of the route already travelled */
+.tk-progress {
+  position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: 0; border-radius: 3px;
+  background: linear-gradient(90deg, var(--indigo), var(--violet), var(--orange));
+  box-shadow: 0 0 12px rgba(124, 58, 237, .45);
+  animation: tkProgress 8s infinite;
+}
+.tk-dest {
+  position: absolute; right: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 0 4px rgba(249, 115, 22, .18);
+  animation: tkArrive 8s infinite;
+}
 .tk-train {
   position: absolute; top: 0; left: 0; width: 26px; height: 26px; display: grid; place-items: center;
-  border-radius: 8px; background: var(--ink); color: #fff;
-  animation: tkRide 14s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  border-radius: 8px; background: var(--ink); color: #fff; z-index: 1;
+  box-shadow: 0 6px 14px -6px rgba(14, 18, 34, .6);
+  animation: tkRide 8s infinite;
 }
-.tk-train svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes tkRide { from { left: 0; } to { left: calc(100% - 26px); } }
+/* headlight beam and a speed trail */
+.tk-train::before {
+  content: ""; position: absolute; right: 100%; top: 50%; width: 46px; height: 2px; margin-top: -1px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, .8));
+  opacity: 0; animation: tkTrail 8s infinite;
+}
+.tk-train::after {
+  content: ""; position: absolute; left: 100%; top: 50%; width: 30px; height: 16px; margin-top: -8px;
+  background: radial-gradient(ellipse at 0 50%, rgba(253, 224, 71, .55), transparent 70%);
+  pointer-events: none;
+}
+.tk-train svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: tkRock .5s ease-in-out infinite alternate; }
+@keyframes tkRock { from { transform: translateY(-.6px) rotate(-1.5deg); } to { transform: translateY(.6px) rotate(1.5deg); } }
+/* 8s loop: depart (0–8%), run (8–68%), dwell at the platform (68–86%), fade and reset */
+@keyframes tkRide {
+  0% { left: 0; opacity: 0; transform: scale(.6); }
+  8% { left: 0; opacity: 1; transform: none; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  68% { left: calc(100% - 26px); opacity: 1; transform: none; }
+  72% { transform: translateX(3px); }
+  76%, 86% { left: calc(100% - 26px); opacity: 1; transform: none; }
+  94%, 100% { left: calc(100% - 26px); opacity: 0; transform: scale(.6); }
+}
+@keyframes tkProgress {
+  0%, 8% { width: 0; opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  68%, 86% { width: 100%; opacity: 1; }
+  96% { width: 100%; opacity: 0; }
+  100% { width: 0; opacity: 0; }
+}
+@keyframes tkTrail { 0%, 12% { opacity: 0; } 25%, 55% { opacity: 1; } 68%, 100% { opacity: 0; } }
+@keyframes tkArrive {
+  0%, 66% { transform: scale(1); box-shadow: 0 0 0 4px rgba(249, 115, 22, .18); }
+  71% { transform: scale(1.6); box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
+  76%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(249, 115, 22, .18); }
+}
 
 .tk-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; padding: 16px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
 .tk-meta div { min-width: 0; }
@@ -131,4 +183,102 @@
 @media (prefers-reduced-motion: reduce) {
   .ticket { transition: none; }
   .tk-train { animation: none; left: calc(100% - 26px); }
+  .tk-train::before, .tk-train svg, .tk-line::before, .tk-dest, .tk-barcode::after, .tk-live i::after { animation: none; }
+  .tk-progress { animation: none; width: 100%; }
+  .ticket.punched .tk-stub, .tk-stub { transition: none; }
+}
+
+/* =========================================================
+   Animated ticket: print-out entrance, holo foil + glare,
+   barcode scanner, live "now boarding", punch with confetti
+   and a stub that tears along the perforation.
+   ========================================================= */
+
+/* live boarding chip on the stub */
+.tk-live {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  padding: 5px 11px; border-radius: 999px; background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .35);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6ee7b7;
+}
+.tk-live i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+.tk-live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #34d399; animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+.ticket.punched .tk-live { background: rgba(165, 180, 252, .12); border-color: rgba(165, 180, 252, .35); color: #c7d2fe; }
+
+/* barcode scanner: a laser sweeps over the code */
+.tk-barcode { position: relative; overflow: visible; }
+.tk-barcode::after {
+  content: ""; position: absolute; left: -8px; right: -8px; top: 0; height: 2px; border-radius: 2px;
+  background: #fb7185; box-shadow: 0 0 10px 2px rgba(251, 113, 133, .75), 0 0 2px #fff;
+  animation: tkScan 3.4s ease-in-out infinite;
+}
+@keyframes tkScan {
+  0% { top: 0; opacity: 0; } 8% { opacity: 1; } 45% { top: calc(100% - 2px); opacity: 1; }
+  55% { top: calc(100% - 2px); opacity: 0; } 100% { top: 0; opacity: 0; }
+}
+.ticket.punched .tk-barcode::after { background: #34d399; box-shadow: 0 0 10px 2px rgba(52, 211, 153, .75), 0 0 2px #fff; }
+
+/* holographic foil + glare that follow the pointer (vars set in fx-ticket.js) */
+.ticket { --gx: 50%; --gy: 50%; --foil: 0; }
+.tk-main > * { position: relative; z-index: 1; }
+.tk-main::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(380px circle at var(--gx) var(--gy), rgba(124, 58, 237, .08), transparent 50%),
+    linear-gradient(115deg, transparent 20%, rgba(79, 70, 229, .14) 35%, rgba(6, 182, 212, .14) 45%, rgba(249, 115, 22, .14) 55%, rgba(124, 58, 237, .14) 65%, transparent 80%);
+  background-size: 100% 100%, 250% 250%;
+  background-position: 0 0, calc(var(--gx) * 1.2) calc(var(--gy) * 1.2);
+  opacity: var(--foil); transition: opacity .5s var(--ease);
+}
+.tk-stub::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(260px circle at var(--gx) var(--gy), rgba(165, 180, 252, .18), transparent 55%);
+  opacity: var(--foil); transition: opacity .5s var(--ease);
+}
+.tk-stub > * { position: relative; z-index: 1; }
+.tk-stub > .tk-stamp, .tk-stub > .tk-hole { position: absolute; z-index: 2; }
+
+/* punch: the stub tears a little along the perforation, the ticket jolts */
+.tk-stub { transition: transform .7s cubic-bezier(.2, 1.5, .4, 1); transform-origin: 0 100%; }
+.ticket.punched .tk-stub { transform: translate(10px, 6px) rotate(3deg); }
+.ticket.tk-jolt { animation: tkJolt .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tkJolt { 30% { translate: 0 4px; scale: .99; } 60% { translate: 0 -2px; } }
+.tk-chip {
+  position: absolute; z-index: 3; width: 8px; height: 8px; border-radius: 50%; pointer-events: none;
+  background: var(--c, #fffdf8);
+  animation: tkChip .9s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes tkChip {
+  from { transform: translate(0, 0) scale(1) rotate(0); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(.4) rotate(var(--r)); opacity: 0; }
+}
+
+/* entrance: the ticket prints out of a slot, then its parts arrive in order
+   (.tk-go is added by fx-ticket.js only when motion is allowed) */
+.ticket.tk-go .tk-main { animation: tkPrint 1.1s cubic-bezier(.6, 0, .2, 1) both; }
+.ticket.tk-go .tk-stub { animation: tkAttach .9s cubic-bezier(.2, 1.4, .4, 1) .75s both; }
+.ticket.tk-go .tk-top, .ticket.tk-go .tk-stop, .ticket.tk-go .tk-meta > div, .ticket.tk-go .tk-actions > * {
+  animation: tkRise .7s var(--ease) both; animation-delay: calc(.45s + var(--k, 0) * 70ms);
+}
+.ticket.tk-go .tk-line { animation: tkDraw .9s var(--ease) .7s both; }
+@keyframes tkPrint {
+  from { clip-path: inset(0 0 100% 0 round 22px); transform: translateY(-24px); }
+  to { clip-path: inset(0 0 0 0 round 0); transform: none; }
+}
+@keyframes tkAttach { from { opacity: 0; transform: translateX(60px) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes tkRise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes tkDraw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20px -20px -20px -20px); } }
+.ticket.tk-done .tk-main, .ticket.tk-done .tk-stub, .ticket.tk-done .tk-top, .ticket.tk-done .tk-stop,
+.ticket.tk-done .tk-meta > div, .ticket.tk-done .tk-actions > *, .ticket.tk-done .tk-line { animation: none; }
+
+/* split-flap letters (built by fx-ticket.js for seat, code and meta values) */
+.tk-flap { display: inline-block; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .tk-stub { transform-origin: 0 0; }
+  .ticket.punched .tk-stub { transform: translate(4px, 10px) rotate(-1.5deg); }
+  @keyframes tkAttach { from { opacity: 0; transform: translateY(50px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket.tk-jolt { animation: none; }
+  .tk-chip { display: none; }
 }
