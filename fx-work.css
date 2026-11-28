@@ -40,7 +40,7 @@
 
 /* siblings step back while one card has the pointer */
 @media (hover: hover) and (pointer: fine) {
-  .fxw-grid:has(.fxw.is-hover) .fxw:not(.is-hover) { opacity: .85; filter: saturate(.75); }
+  .fxw-grid:has(.fxw.is-hover) .fxw:not(.is-hover) { opacity: .82; }
 }
 
 .fxw-inner { position: relative; display: grid; height: 100%; }
@@ -91,11 +91,10 @@
 .fxw .viz::after {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background:
-    radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, .55), transparent 65%),
-    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .22) 45%, transparent 60%);
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 255, 255, .28), transparent 65%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .12) 45%, transparent 60%);
   background-size: 100% 100%, 250% 100%;
   background-position: 0 0, calc(100% - (var(--px) + 1) * 40%) 0;
-  mix-blend-mode: soft-light;
   opacity: 0; transition: opacity .45s var(--ease);
 }
 .fxw.is-hover .viz::after { opacity: 1; }

@@ -10,7 +10,6 @@
   --perf: 24px; /* notch radius */
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 260px;
   border-radius: 22px;
-  filter: drop-shadow(0 26px 40px rgba(79, 70, 229, .16)) drop-shadow(0 6px 12px rgba(14, 18, 34, .08));
   transform: perspective(1400px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
   transition: transform .6s var(--ease);
 }
@@ -21,6 +20,7 @@
   display: flex; flex-direction: column; gap: 26px;
   padding: 30px 34px 32px;
   border-radius: 22px 0 0 22px;
+  box-shadow: 0 26px 40px -20px rgba(79, 70, 229, .24), 0 6px 12px -6px rgba(14, 18, 34, .1);
   background:
     radial-gradient(circle at 100% 0, transparent var(--perf), var(--paper) calc(var(--perf) + .5px)) top / 100% 51% no-repeat,
     radial-gradient(circle at 100% 100%, transparent var(--perf), var(--paper) calc(var(--perf) + .5px)) bottom / 100% 51% no-repeat;
@@ -47,7 +47,7 @@
 .tk-to { text-align: right; }
 .tk-to strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-.tk-line { position: relative; height: 26px; }
+.tk-line { position: relative; height: 26px; container-type: inline-size; }
 /* sleepers: the dashed track drifts backwards, so the line feels like it's moving */
 .tk-line::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
@@ -59,7 +59,8 @@
 .tk-line::after { content: ""; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--indigo); box-shadow: 0 0 0 4px rgba(79, 70, 229, .16); }
 /* the part of the route already travelled */
 .tk-progress {
-  position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: 0; border-radius: 3px;
+  position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; width: 100%; border-radius: 3px;
+  transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, var(--indigo), var(--violet), var(--orange));
   box-shadow: 0 0 12px rgba(124, 58, 237, .45);
   animation: tkProgress 8s infinite;
@@ -90,18 +91,18 @@
 @keyframes tkRock { from { transform: translateY(-.6px) rotate(-1.5deg); } to { transform: translateY(.6px) rotate(1.5deg); } }
 /* 8s loop: depart (0–8%), run (8–68%), dwell at the platform (68–86%), fade and reset */
 @keyframes tkRide {
-  0% { left: 0; opacity: 0; transform: scale(.6); }
-  8% { left: 0; opacity: 1; transform: none; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  68% { left: calc(100% - 26px); opacity: 1; transform: none; }
-  72% { transform: translateX(3px); }
-  76%, 86% { left: calc(100% - 26px); opacity: 1; transform: none; }
-  94%, 100% { left: calc(100% - 26px); opacity: 0; transform: scale(.6); }
+  0% { transform: translateX(0) scale(.6); opacity: 0; }
+  8% { transform: translateX(0); opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  68% { transform: translateX(calc(100cqw - 26px)); opacity: 1; }
+  72% { transform: translateX(calc(100cqw - 23px)); }
+  76%, 86% { transform: translateX(calc(100cqw - 26px)); opacity: 1; }
+  94%, 100% { transform: translateX(calc(100cqw - 26px)) scale(.6); opacity: 0; }
 }
 @keyframes tkProgress {
-  0%, 8% { width: 0; opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  68%, 86% { width: 100%; opacity: 1; }
-  96% { width: 100%; opacity: 0; }
-  100% { width: 0; opacity: 0; }
+  0%, 8% { transform: scaleX(0); opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  68%, 86% { transform: scaleX(1); opacity: 1; }
+  96% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
 }
 @keyframes tkTrail { 0%, 12% { opacity: 0; } 25%, 55% { opacity: 1; } 68%, 100% { opacity: 0; } }
 @keyframes tkArrive {
@@ -123,6 +124,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   padding: 30px 24px; text-align: center; color: #e6e8f2;
   border-radius: 0 22px 22px 0;
+  box-shadow: 0 26px 40px -20px rgba(15, 18, 38, .45), 0 6px 12px -6px rgba(14, 18, 34, .12);
   background:
     radial-gradient(circle at 0 0, transparent var(--perf), #0f1226 calc(var(--perf) + .5px)) top / 100% 51% no-repeat,
     radial-gradient(circle at 0 100%, transparent var(--perf), #0f1226 calc(var(--perf) + .5px)) bottom / 100% 51% no-repeat;
@@ -182,9 +184,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ticket { transition: none; }
-  .tk-train { animation: none; left: calc(100% - 26px); }
+  .tk-train { animation: none; transform: translateX(calc(100cqw - 26px)); }
   .tk-train::before, .tk-train svg, .tk-line::before, .tk-dest, .tk-barcode::after, .tk-live i::after { animation: none; }
-  .tk-progress { animation: none; width: 100%; }
+  .tk-progress { animation: none; transform: none; }
   .ticket.punched .tk-stub, .tk-stub { transition: none; }
 }
 
@@ -212,8 +214,8 @@
   animation: tkScan 3.4s ease-in-out infinite;
 }
 @keyframes tkScan {
-  0% { top: 0; opacity: 0; } 8% { opacity: 1; } 45% { top: calc(100% - 2px); opacity: 1; }
-  55% { top: calc(100% - 2px); opacity: 0; } 100% { top: 0; opacity: 0; }
+  0% { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 45% { transform: translateY(56px); opacity: 1; }
+  55% { transform: translateY(56px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; }
 }
 .ticket.punched .tk-barcode::after { background: #34d399; box-shadow: 0 0 10px 2px rgba(52, 211, 153, .75), 0 0 2px #fff; }
 
