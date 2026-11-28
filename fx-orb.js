@@ -451,11 +451,11 @@
   SZ.set(tgt.size); STg.set(tgt.size); AL.set(tgt.alpha); ATg.set(tgt.alpha);
   let morph = { start: -1e9, dur: 900, spread: 0, burst: 0, swirl: 0, settle: 0, end: 0 };
   let morphing = false, colDirty = true, flashed = true, clock = 0, idleFrom = 0;
-  const SPEED = 0.55; // idle-motion pace (1 = original); keeps spins, beats and sways calm
+  const SPEED = 0.4; // idle-motion pace (1 = original); keeps spins, beats and sways calm
   const MODES = {
-    gather: { dur: 900, spread: 320, burst: -0.12, swirl: 1.2, settle: 0 },        // implode into a swirl
-    sphere: { dur: 1700, spread: 900, burst: 0.22, swirl: 0.6, settle: 0.03 },     // a slow, calm relax
-    shape: { dur: 1300, spread: 850, burst: 0.45, swirl: 0.8, settle: 0.05 },      // explode, then reassemble
+    gather: { dur: 1100, spread: 380, burst: -0.06, swirl: 0.5, settle: 0 },        // implode into a swirl
+    sphere: { dur: 2000, spread: 1000, burst: 0.08, swirl: 0.25, settle: 0 },     // a slow, calm relax
+    shape: { dur: 1700, spread: 1000, burst: 0.16, swirl: 0.3, settle: 0.015 },      // explode, then reassemble
   };
   const morphTo = (name) => {
     if (!BUILD[name]) name = "sphere";
@@ -652,8 +652,8 @@
 
   const draw = (now) => {
     if (!ctx) return;
-    const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0;
-    lastNow = now;
+    const dt = lastNow ? Math.max(0, Math.min(0.05, (now - lastNow) / 1000)) : 0;
+    lastNow = Math.max(lastNow, now);
     const still = document.documentElement.classList.contains("motion-paused");
     if (!reduceMotion && !still) clock += dt * SPEED;
     // per-frame easing scaled by elapsed time, so the orb runs at the same speed on 60/120/144 Hz screens
@@ -666,14 +666,14 @@
     if (!reduceMotion) {
       yawVel *= Math.pow(0.95, f);
       faceW += ((cfg.face || 0) - faceW) * ease(0.05);
-      yaw += (yawVel + (still ? 0 : 0.0025) * (1 - faceW) + swirl * 0.022) * f;
+      yaw += (yawVel + (still ? 0 : 0.0015) * (1 - faceW) + swirl * 0.008) * f;
       // flat shapes turn to face the viewer and sway gently, so they stay legible
       if (faceW > 0.01 && !dragging) {
         const target = Math.round(yaw / TAU) * TAU + (still ? 0 : Math.sin(t * 0.5) * (cfg.sway || 0.4));
         yaw += (target - yaw) * ease(0.035) * faceW;
       }
-      pitch += (cfg.pitch + pitchMouse - pitch) * ease(0.05);
-      yawTilt += (yawTiltTarget - yawTilt) * ease(0.06);
+      pitch += (cfg.pitch + pitchMouse - pitch) * ease(0.03);
+      yawTilt += (yawTiltTarget - yawTilt) * ease(0.03);
       if (morphing) stepMorph(now);
       formedW = smooth((now - morph.start - morph.end * 0.75) / 500);
       if (!flashed && formedW > 0.05) { flashed = true; pulse = 1; }
@@ -719,7 +719,7 @@
       if (mouse.on && z > -0.3) {
         const dx = px - mouse.x, dy = py - mouse.y, dist = Math.hypot(dx, dy);
         if (dist < 95) {
-          k += (1 - dist / 95) * 0.16;
+          k += (1 - dist / 95) * 0.07;
           px = cx + x * R * k * persp;
           py = cy - y * R * k * persp;
         }
@@ -734,10 +734,10 @@
       if (idle && st > 0) idle(O, tgt.tag[i], st, iw);
       // a soft shimmer while answering, and a swirl while thinking
       if (shimmer > 0.01 || swirl > 0.01) {
-        const n = Math.sin(O[0] * 5 + t * 3) * Math.cos(O[2] * 5 + t * 2.4) * 0.022 * shimmer;
+        const n = Math.sin(O[0] * 5 + t * 2) * Math.cos(O[2] * 5 + t * 1.6) * 0.014 * shimmer;
         O[0] += n; O[1] += n * 0.6;
         if (swirl > 0.01) {
-          const a = swirl * 0.25 * Math.sin(t * 4 + O[1] * 6), c = Math.cos(a), s = Math.sin(a), nx = O[0] * c - O[2] * s;
+          const a = swirl * 0.12 * Math.sin(t * 2 + O[1] * 4), c = Math.cos(a), s = Math.sin(a), nx = O[0] * c - O[2] * s;
           O[2] = O[0] * s + O[2] * c; O[0] = nx;
         }
       }
@@ -801,8 +801,8 @@
     mouse.x = e.clientX - r.left;
     mouse.y = e.clientY - r.top;
     mouse.on = e.pointerType === "mouse";
-    pitchMouse = (mouse.y / r.height - 0.5) * 0.6;
-    yawTiltTarget = (mouse.x / r.width - 0.5) * 0.6;
+    pitchMouse = (mouse.y / r.height - 0.5) * 0.3;
+    yawTiltTarget = (mouse.x / r.width - 0.5) * 0.3;
     if (dragging) {
       const dx = e.clientX - lastX;
       moved += Math.abs(dx);

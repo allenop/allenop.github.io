@@ -155,13 +155,13 @@
         c--;
         rotator.textContent = word.slice(0, c);
         if (c === 0) { deleting = false; r = (r + 1) % roles.length; return setTimeout(tick, 300); }
-        return setTimeout(tick, 32);
+        return setTimeout(tick, 45);
       }
       const next = roles[r];
       c++;
       rotator.textContent = next.slice(0, c);
-      if (c === next.length) { deleting = true; return setTimeout(tick, 2200); }
-      setTimeout(tick, 60);
+      if (c === next.length) { deleting = true; return setTimeout(tick, 3200); }
+      setTimeout(tick, 85);
     };
     setTimeout(tick, 2600);
   }
@@ -1042,8 +1042,8 @@
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: (Math.random() - 0.5) * 0.14,
         r: Math.random() * 1.6 + 1.2,
         ping: 0,
       }));
@@ -1058,14 +1058,14 @@
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < LINK && d > 40 && d < bestD && Math.random() > 0.3) { best = b; bestD = d; }
       }
-      if (best) pulses.push({ a, b: best, t: 0, speed: 0.012 + Math.random() * 0.012 });
+      if (best) pulses.push({ a, b: best, t: 0, speed: 0.005 + Math.random() * 0.005 });
     };
 
     let lastT = 0;
     const draw = (now = performance.now()) => {
       // scale motion by elapsed time so it runs at the same speed on 60/120/144 Hz screens
-      const f = lastT ? Math.min(3, (now - lastT) / (1000 / 60)) : 1;
-      lastT = now;
+      const f = lastT ? Math.max(0, Math.min(3, (now - lastT) / (1000 / 60))) : 1;
+      lastT = Math.max(lastT, now);
       ctx.clearRect(0, 0, w, h);
 
       for (const n of nodes) {
@@ -1075,7 +1075,7 @@
           if (n.y < 0 || n.y > h) n.vy *= -1;
           // gentle attraction toward cursor
           const dx = mouse.x - n.x, dy = mouse.y - n.y, d = Math.hypot(dx, dy);
-          if (d < 180 && d > 1) { n.x += (dx / d) * 0.25 * f; n.y += (dy / d) * 0.25 * f; }
+          if (d < 180 && d > 1) { n.x += (dx / d) * 0.07 * f; n.y += (dy / d) * 0.07 * f; }
         }
       }
 
@@ -1120,11 +1120,11 @@
           ctx.strokeStyle = `rgba(249, 115, 22, ${n.ping * 0.6})`;
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(n.x, n.y, n.r + (1 - n.ping) * 18, 0, Math.PI * 2); ctx.stroke();
-          n.ping -= 0.02 * f;
+          n.ping -= 0.012 * f;
         }
       }
 
-      if (!reduceMotion && Math.random() < 0.06 * f && pulses.length < 14) spawnPulse();
+      if (!reduceMotion && Math.random() < 0.025 * f && pulses.length < 8) spawnPulse();
     };
 
     const loop = (now) => {
