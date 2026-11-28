@@ -18,7 +18,9 @@
     var txt = node.nodeValue, i = txt.indexOf("Allen");
     var wrap = doc.createElement("span");
     wrap.className = "fx-name";
-    wrap.setAttribute("aria-label", "Allen");
+    var sr = doc.createElement("span");
+    sr.className = "sr-only"; sr.textContent = "Allen";
+    wrap.appendChild(sr);
     var letters = "Allen".split("").map(function (ch, n) {
       var s = doc.createElement("span");
       s.className = "fx-l"; s.setAttribute("aria-hidden", "true"); s.textContent = ch;
