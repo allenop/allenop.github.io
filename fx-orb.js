@@ -451,10 +451,11 @@
   SZ.set(tgt.size); STg.set(tgt.size); AL.set(tgt.alpha); ATg.set(tgt.alpha);
   let morph = { start: -1e9, dur: 900, spread: 0, burst: 0, swirl: 0, settle: 0, end: 0 };
   let morphing = false, colDirty = true, flashed = true, clock = 0, idleFrom = 0;
+  const SPEED = 0.55; // idle-motion pace (1 = original); keeps spins, beats and sways calm
   const MODES = {
-    gather: { dur: 650, spread: 220, burst: -0.12, swirl: 1.5, settle: 0 },        // implode into a swirl
-    sphere: { dur: 1250, spread: 650, burst: 0.25, swirl: 0.7, settle: 0.03 },     // a slow, calm relax
-    shape: { dur: 880, spread: 560, burst: 0.55, swirl: 0.95, settle: 0.06 },      // explode, then reassemble
+    gather: { dur: 900, spread: 320, burst: -0.12, swirl: 1.2, settle: 0 },        // implode into a swirl
+    sphere: { dur: 1700, spread: 900, burst: 0.22, swirl: 0.6, settle: 0.03 },     // a slow, calm relax
+    shape: { dur: 1300, spread: 850, burst: 0.45, swirl: 0.8, settle: 0.05 },      // explode, then reassemble
   };
   const morphTo = (name) => {
     if (!BUILD[name]) name = "sphere";
@@ -470,7 +471,7 @@
     for (let i = 0; i < N; i++) DELAY[i] = tgt.order[i] * m.spread + rnd(i, 31) * 140;
     morph = { ...m, start: performance.now(), end: m.spread + 140 + m.dur };
     morphing = true; flashed = name === "gather" || name === "sphere";
-    idleFrom = clock + (morph.end * 0.8) / 1000;
+    idleFrom = clock + ((morph.end * 0.8) / 1000) * SPEED;
     if (reduceMotion) { P.set(T); D.set(T); C.set(CT); SZ.set(STg); AL.set(ATg); morphing = false; colDirty = true; }
   };
 
@@ -637,7 +638,7 @@
         z = x * s + z * c; x = nx;
       } else if (k >= 1 && settle) {
         const q = (local - dur) / 1000;
-        if (q < 0.9) { const wob = 1 + settle * Math.exp(-q * 6) * Math.sin(q * 22); x *= wob; y *= wob; z *= wob; }
+        if (q < 1.2) { const wob = 1 + settle * Math.exp(-q * 4.5) * Math.sin(q * 14); x *= wob; y *= wob; z *= wob; }
       }
       P[j] = x; P[j + 1] = y; P[j + 2] = z;
       C[j] = CF[j] + (CT[j] - CF[j]) * e;
@@ -654,23 +655,25 @@
     const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0;
     lastNow = now;
     const still = document.documentElement.classList.contains("motion-paused");
-    if (!reduceMotion && !still) clock += dt;
+    if (!reduceMotion && !still) clock += dt * SPEED;
+    // per-frame easing scaled by elapsed time, so the orb runs at the same speed on 60/120/144 Hz screens
+    const f = dt * 60, ease = (a) => 1 - Math.pow(1 - a, f);
     const t = clock;
-    energy += (energyTarget - energy) * 0.06;
-    swirl += (swirlTarget - swirl) * 0.08;
-    pulse *= 0.9;
+    energy += (energyTarget - energy) * ease(0.06);
+    swirl += (swirlTarget - swirl) * ease(0.08);
+    pulse *= Math.pow(0.9, f);
 
     if (!reduceMotion) {
-      yawVel *= 0.95;
-      faceW += ((cfg.face || 0) - faceW) * 0.05;
-      yaw += yawVel + (still ? 0 : 0.004) * (1 - faceW) + swirl * 0.035;
+      yawVel *= Math.pow(0.95, f);
+      faceW += ((cfg.face || 0) - faceW) * ease(0.05);
+      yaw += (yawVel + (still ? 0 : 0.0025) * (1 - faceW) + swirl * 0.022) * f;
       // flat shapes turn to face the viewer and sway gently, so they stay legible
       if (faceW > 0.01 && !dragging) {
         const target = Math.round(yaw / TAU) * TAU + (still ? 0 : Math.sin(t * 0.5) * (cfg.sway || 0.4));
-        yaw += (target - yaw) * 0.035 * faceW;
+        yaw += (target - yaw) * ease(0.035) * faceW;
       }
-      pitch += (cfg.pitch + pitchMouse - pitch) * 0.05;
-      yawTilt += (yawTiltTarget - yawTilt) * 0.06;
+      pitch += (cfg.pitch + pitchMouse - pitch) * ease(0.05);
+      yawTilt += (yawTiltTarget - yawTilt) * ease(0.06);
       if (morphing) stepMorph(now);
       formedW = smooth((now - morph.start - morph.end * 0.75) / 500);
       if (!flashed && formedW > 0.05) { flashed = true; pulse = 1; }
@@ -686,7 +689,7 @@
     ctx.clearRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2;
     const R = Math.min(w, h) * 0.37;
-    const st = reduceMotion ? 0 : Math.max(0, t - idleFrom), iw = reduceMotion ? 0 : clamp01(st / 0.7);
+    const st = reduceMotion ? 0 : Math.max(0, t - idleFrom), iw = reduceMotion ? 0 : clamp01(st / (0.7 * SPEED));
     const idle = IDLE[currentShape];
     const beatGlow = cfg.beat ? beat(st) * iw : 0;
 

@@ -1061,17 +1061,21 @@
       if (best) pulses.push({ a, b: best, t: 0, speed: 0.012 + Math.random() * 0.012 });
     };
 
-    const draw = () => {
+    let lastT = 0;
+    const draw = (now = performance.now()) => {
+      // scale motion by elapsed time so it runs at the same speed on 60/120/144 Hz screens
+      const f = lastT ? Math.min(3, (now - lastT) / (1000 / 60)) : 1;
+      lastT = now;
       ctx.clearRect(0, 0, w, h);
 
       for (const n of nodes) {
         if (!reduceMotion && !motionPaused()) {
-          n.x += n.vx; n.y += n.vy;
+          n.x += n.vx * f; n.y += n.vy * f;
           if (n.x < 0 || n.x > w) n.vx *= -1;
           if (n.y < 0 || n.y > h) n.vy *= -1;
           // gentle attraction toward cursor
           const dx = mouse.x - n.x, dy = mouse.y - n.y, d = Math.hypot(dx, dy);
-          if (d < 180 && d > 1) { n.x += (dx / d) * 0.25; n.y += (dy / d) * 0.25; }
+          if (d < 180 && d > 1) { n.x += (dx / d) * 0.25 * f; n.y += (dy / d) * 0.25 * f; }
         }
       }
 
@@ -1097,7 +1101,7 @@
       // pulses travelling between stations
       for (let i = pulses.length - 1; i >= 0; i--) {
         const p = pulses[i];
-        p.t += p.speed;
+        p.t += p.speed * f;
         if (p.t >= 1) { p.b.ping = 1; pulses.splice(i, 1); continue; }
         const x = p.a.x + (p.b.x - p.a.x) * p.t;
         const y = p.a.y + (p.b.y - p.a.y) * p.t;
@@ -1116,15 +1120,15 @@
           ctx.strokeStyle = `rgba(249, 115, 22, ${n.ping * 0.6})`;
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(n.x, n.y, n.r + (1 - n.ping) * 18, 0, Math.PI * 2); ctx.stroke();
-          n.ping -= 0.02;
+          n.ping -= 0.02 * f;
         }
       }
 
-      if (!reduceMotion && Math.random() < 0.06 && pulses.length < 14) spawnPulse();
+      if (!reduceMotion && Math.random() < 0.06 * f && pulses.length < 14) spawnPulse();
     };
 
-    const loop = () => {
-      draw();
+    const loop = (now) => {
+      draw(now);
       raf = visible && !document.hidden ? requestAnimationFrame(loop) : null;
     };
     const start = () => { if (!raf && !reduceMotion) raf = requestAnimationFrame(loop); };

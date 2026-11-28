@@ -1,8 +1,5 @@
 /* =========================================================
    fx-work: "Selected work" cards
-   - builds a "case file" back face per card + a flip button
-     (button with aria-expanded; Enter/Space via the button,
-     click/tap anywhere on the card, Escape to flip back)
    - pointer-tracked tilt, glare, cursor-following border,
      layered parallax and magnetic tags (fine pointers only)
    - staggered scroll-in entrance and an impact count-up
@@ -32,12 +29,10 @@
 
   grid.classList.add("fxw-js");
 
-  cards.forEach((card, i) => {
+  cards.forEach((card) => {
     const inner = card.querySelector(".fxw-inner");
     const front = card.querySelector(".fxw-front");
     if (!inner || !front) return;
-    const num = String(i + 1).padStart(2, "0");
-    const title = (card.querySelector("h3") || {}).textContent || "";
     const metaEl = card.querySelector(".project-meta");
     const meta = ((metaEl || {}).textContent || "").split("·").map((s) => s.trim());
     // same text, but wrapped so a narrow card breaks the line at the dot, not mid-date
@@ -45,97 +40,8 @@
       metaEl.textContent = "";
       metaEl.append(el("span", "", meta[0]), " · ", el("span", "", meta[1]));
     }
-    const impact = card.querySelector(".impact");
     const tags = [...card.querySelectorAll(".tags li")];
     tags.forEach((li, k) => li.style.setProperty("--i", k));
-
-    /* ---------- back face, built from the card's own text ---------- */
-    const back = el("div", "fxw-face fxw-back");
-    back.id = `fxw-back-${num}`;
-    back.setAttribute("role", "group");
-    back.setAttribute("aria-label", `Case file: ${title}`);
-    const band = el("div", "fxw-band");
-    const bandNum = el("span", "fxw-band-num", num);
-    bandNum.setAttribute("aria-hidden", "true");
-    band.append(bandNum, el("span", "fxw-band-eyebrow", `Case file · ${num} / ${String(cards.length).padStart(2, "0")}`), el("p", "fxw-band-title", title));
-
-    const spec = el("dl", "fxw-spec");
-    const row = (label, content, wide) => {
-      const d = el("div", wide ? "wide" : "");
-      d.style.setProperty("--i", spec.children.length);
-      const dd = el("dd");
-      if (typeof content === "string") dd.textContent = content; else dd.append(content);
-      d.append(el("dt", "", label), dd);
-      spec.append(d);
-      return dd;
-    };
-    if (meta[0]) row("Client", meta[0]);
-    if (meta[1]) row("Timeline", meta[1]);
-    if (impact) {
-      const frag = document.createDocumentFragment();
-      impact.childNodes.forEach((n) => frag.append(n.cloneNode(true)));
-      row("Outcome", frag, true).classList.add("fxw-out");
-    }
-    if (tags.length) {
-      const ul = el("ul", "fxw-stack");
-      tags.forEach((t, k) => {
-        const li = el("li");
-        li.style.setProperty("--i", k);
-        const idx = el("i", "", String(k + 1).padStart(2, "0"));
-        idx.setAttribute("aria-hidden", "true");
-        li.append(idx, document.createTextNode(t.textContent));
-        ul.append(li);
-      });
-      row(`Stack · ${tags.length}`, ul, true);
-    }
-    back.append(band, spec);
-    back.inert = true;
-    inner.append(back);
-
-    /* ---------- flip button ---------- */
-    const btn = el("button", "fxw-flip");
-    btn.type = "button";
-    btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-controls", back.id);
-    const ico = el("span", "fxw-flip-ico");
-    ico.setAttribute("aria-hidden", "true");
-    const txt = el("span", "fxw-flip-txt", "Details");
-    btn.append(ico, txt, el("span", "sr-only", `: ${title}`));
-    card.append(btn);
-
-    let turnTimer = 0;
-    const setFlip = (on) => {
-      if (card.classList.contains("is-flipped") === on) return;
-      card.classList.toggle("is-flipped", on);
-      btn.setAttribute("aria-expanded", String(on));
-      txt.textContent = on ? "Close" : "Details";
-      front.inert = on;
-      back.inert = !on;
-      if (!still()) {
-        card.classList.add("fxw-turning");
-        clearTimeout(turnTimer);
-        turnTimer = setTimeout(() => card.classList.remove("fxw-turning"), 420);
-      }
-    };
-    const toggle = () => setFlip(!card.classList.contains("is-flipped"));
-    btn.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a, button")) return;
-      const sel = window.getSelection && window.getSelection();
-      if (sel && !sel.isCollapsed && card.contains(sel.anchorNode)) return; // let people select text
-      toggle();
-    });
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && card.classList.contains("is-flipped")) { setFlip(false); btn.focus(); }
-    });
-
-    // the button and the back-face band line up with the visual's lower edge
-    const viz = front.querySelector(".viz");
-    if (viz) {
-      const seam = () => card.style.setProperty("--fxw-seam", `${viz.offsetHeight}px`);
-      seam();
-      if ("ResizeObserver" in window) new ResizeObserver(seam).observe(viz);
-    }
 
     /* ---------- tilt, glare, parallax, magnetic tags ---------- */
     let rect = null, raf = 0, hovering = false, tagPos = [];
@@ -166,10 +72,9 @@
       card.style.setProperty("--px", cur.x.toFixed(3));
       card.style.setProperty("--py", cur.y.toFixed(3));
       card.style.setProperty("--fxw-angle", `${ang.toFixed(1)}deg`);
-      const flipped = card.classList.contains("is-flipped");
       tagPos.forEach((t) => {
         const dx = mx - t.x, dy = my - t.y, dist = Math.hypot(dx, dy);
-        if (!hovering || calm || flipped || dist > MAGNET) { t.li.style.translate = ""; return; }
+        if (!hovering || calm || dist > MAGNET) { t.li.style.translate = ""; return; }
         const pull = (1 - dist / MAGNET) * 0.3;
         t.li.style.translate = `${(dx * pull).toFixed(1)}px ${(dy * pull).toFixed(1)}px`;
       });
@@ -192,7 +97,6 @@
       my = e.clientY - rect.top;
       card.style.setProperty("--mx", `${mx.toFixed(0)}px`);
       card.style.setProperty("--my", `${my.toFixed(0)}px`);
-      card.style.setProperty("--mxr", `${(rect.width - mx).toFixed(0)}px`);
       angTarget = (Math.atan2(mx - rect.width / 2, -(my - rect.height / 2)) * 180) / Math.PI;
       if (still()) return;
       target.x = Math.max(-1, Math.min(1, (mx / rect.width) * 2 - 1));
