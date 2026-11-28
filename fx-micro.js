@@ -51,38 +51,30 @@
     }, P);
   }
 
-  /* 2. Heading decode */
+  /* 2. Heading reveal: words glide up from behind a soft mask, one after another */
   function initDecode() {
     var hs = $$(".section-head h2, .term-intro h2, .contact-card h2");
     if (!hs.length || reduce || !("IntersectionObserver" in window)) return;
-    var glyphs = "01<>/{}[]#*+=_";
-    function run(h) {
-      var text = h.textContent, n = text.length;
-      if (!n) return;
-      var cs = getComputedStyle(h);
-      var ov = doc.createElement("span");
-      ov.className = "fx-decode"; ov.setAttribute("aria-hidden", "true");
-      ov.style.color = cs.color;
-      h.classList.add("fx-decoding");
-      h.appendChild(ov);
-      var dur = 600, start = performance.now();
-      (function frame(t) {
-        var p = Math.min(1, (t - start) / dur), settled = Math.floor(p * n), out = "";
-        for (var k = 0; k < n; k++) {
-          var c = text[k];
-          out += (k < settled || c === " ") ? c : glyphs[Math.floor(Math.random() * glyphs.length)];
-        }
-        ov.textContent = out;
-        if (p < 1) requestAnimationFrame(frame);
-        else { h.classList.remove("fx-decoding"); if (ov.parentNode) ov.parentNode.removeChild(ov); }
-      })(start);
-    }
+    hs.forEach(function (h) {
+      if (h.children.length) return; // only plain-text headings
+      var words = h.textContent.trim().split(/\s+/);
+      h.textContent = "";
+      words.forEach(function (word, i) {
+        var w = doc.createElement("span"), inner = doc.createElement("span");
+        w.className = "fx-w"; inner.className = "fx-wi";
+        inner.textContent = word;
+        inner.style.setProperty("--i", i);
+        w.appendChild(inner); h.appendChild(w);
+        if (i < words.length - 1) h.appendChild(doc.createTextNode(" "));
+      });
+      h.classList.add("fx-words");
+    });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+        if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("fx-shown"); }
       });
-    }, { threshold: 0.6 });
-    hs.forEach(function (h) { io.observe(h); });
+    }, { threshold: 0.4 });
+    hs.forEach(function (h) { if (h.classList.contains("fx-words")) io.observe(h); });
   }
 
   /* 3. Cursor ring */
