@@ -1,0 +1,134 @@
+/* =========================================================
+   Contact: a train ticket / boarding pass
+   ========================================================= */
+
+.contact-head { margin-bottom: 40px; }
+.contact-head p { font-size: 17px; }
+
+.ticket {
+  --paper: #fffdf8;
+  --perf: 24px; /* notch radius */
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 260px;
+  border-radius: 22px;
+  filter: drop-shadow(0 26px 40px rgba(79, 70, 229, .16)) drop-shadow(0 6px 12px rgba(14, 18, 34, .08));
+  transform: perspective(1400px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform .6s var(--ease);
+}
+
+/* main part, with half-circle notches cut where it meets the stub */
+.tk-main {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 26px;
+  padding: 30px 34px 32px;
+  border-radius: 22px 0 0 22px;
+  background:
+    radial-gradient(circle at 100% 0, transparent var(--perf), var(--paper) calc(var(--perf) + .5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--perf), var(--paper) calc(var(--perf) + .5px)) bottom / 100% 51% no-repeat;
+}
+/* a slow holographic sheen along the top edge */
+.tk-main::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: linear-gradient(90deg, var(--indigo), var(--violet), var(--orange), var(--violet), var(--indigo));
+  background-size: 300% 100%;
+  animation: tkSheen 16s linear infinite;
+}
+@keyframes tkSheen { to { background-position: 300% 0; } }
+
+.tk-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tk-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.tk-brand i { width: 12px; height: 12px; transform: rotate(45deg); border-radius: 3px; background: var(--grad); }
+.tk-type { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 5px 10px; border: 1px dashed var(--line); border-radius: 999px; }
+
+.tk-route { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; align-items: center; gap: 22px; }
+.tk-stop { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tk-stop small, .tk-meta dt, .tk-stub small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.tk-stop strong { font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.tk-stop em { font-style: normal; font-size: 14px; color: var(--muted); }
+.tk-to { text-align: right; }
+.tk-to strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.tk-line { position: relative; height: 26px; }
+.tk-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #cfcbe6; }
+.tk-line::after { content: ""; position: absolute; right: -4px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(249, 115, 22, .18); }
+.tk-train {
+  position: absolute; top: 0; left: 0; width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 8px; background: var(--ink); color: #fff;
+  animation: tkRide 14s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+.tk-train svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes tkRide { from { left: 0; } to { left: calc(100% - 26px); } }
+
+.tk-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; padding: 16px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.tk-meta div { min-width: 0; }
+.tk-meta dd { margin-top: 3px; font-weight: 600; font-size: 14.5px; color: var(--ink-2); }
+
+.tk-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tk-actions .btn { padding: 12px 18px; font-size: 14.5px; }
+
+/* stub, separated by a perforated edge */
+.tk-stub {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 30px 24px; text-align: center; color: #e6e8f2;
+  border-radius: 0 22px 22px 0;
+  background:
+    radial-gradient(circle at 0 0, transparent var(--perf), #0f1226 calc(var(--perf) + .5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--perf), #0f1226 calc(var(--perf) + .5px)) bottom / 100% 51% no-repeat;
+}
+.tk-stub::before { content: ""; position: absolute; left: 0; top: calc(var(--perf) + 8px); bottom: calc(var(--perf) + 8px); border-left: 2px dashed rgba(255, 255, 255, .22); }
+.tk-stub small { color: #8b90a3; }
+.tk-seat { font-family: var(--font-display); font-size: 30px; letter-spacing: -.01em; color: #fff; }
+.tk-barcode {
+  width: 100%; max-width: 190px; height: 58px; border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px, #fff 8px 11px, transparent 11px 12px, #fff 12px 13px, transparent 13px 16px);
+  opacity: .9;
+}
+.tk-code { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; color: #a5b4fc; }
+.tk-punch {
+  margin-top: 6px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px; border: 1px dashed rgba(255, 255, 255, .4);
+  color: #fff; font-size: 13.5px; font-weight: 600;
+  transition: background .2s, border-color .2s;
+}
+.tk-punch:hover { background: rgba(255, 255, 255, .08); border-color: #fff; }
+.tk-punch svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.tk-stamp {
+  position: absolute; top: 34%; left: 50%; padding: 6px 14px; border: 3px solid #34d399; border-radius: 8px;
+  color: #34d399; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .12em; text-transform: uppercase;
+  transform: translate(-50%, -50%) rotate(-14deg) scale(1.6); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.2, 1.6, .4, 1), opacity .3s;
+}
+.tk-hole { position: absolute; top: 18px; right: 22px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .35); transform: scale(0); transition: transform .3s cubic-bezier(.2, 1.6, .4, 1); }
+.ticket.punched .tk-stamp { opacity: .95; transform: translate(-50%, -50%) rotate(-14deg) scale(1); }
+.ticket.punched .tk-hole { transform: scale(1); }
+
+/* phones and tablets: stack the stub under the ticket, with a horizontal perforation */
+@media (max-width: 860px) {
+  .ticket { grid-template-columns: 1fr; }
+  .tk-main {
+    border-radius: 22px 22px 0 0; padding: 26px 22px 28px;
+    background:
+      radial-gradient(circle at 0 100%, transparent var(--perf), var(--paper) calc(var(--perf) + .5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, transparent var(--perf), var(--paper) calc(var(--perf) + .5px)) right / 51% 100% no-repeat;
+  }
+  .tk-stub {
+    border-radius: 0 0 22px 22px; padding: 28px 22px;
+    background:
+      radial-gradient(circle at 0 0, transparent var(--perf), #0f1226 calc(var(--perf) + .5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, transparent var(--perf), #0f1226 calc(var(--perf) + .5px)) right / 51% 100% no-repeat;
+  }
+  .tk-stub::before { left: calc(var(--perf) + 8px); right: calc(var(--perf) + 8px); top: 0; bottom: auto; border-left: 0; border-top: 2px dashed rgba(255, 255, 255, .22); }
+  .tk-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .tk-route { grid-template-columns: 1fr; gap: 10px; }
+  .tk-to { text-align: left; }
+  .tk-line { height: 26px; }
+  .tk-actions .btn { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket { transition: none; }
+  .tk-train { animation: none; left: calc(100% - 26px); }
+}

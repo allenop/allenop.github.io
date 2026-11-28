@@ -1,0 +1,49 @@
+/* fx-marquee: JS-driven seamless marquee, spotlight and caption */
+.marquee { padding: 14px 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.marquee.fx-dragging { cursor: grabbing; }
+.marquee .marquee-track { animation: none !important; will-change: transform; backface-visibility: hidden; }
+.marquee.reverse .marquee-track { animation: none !important; }
+.marquee + .marquee { padding-top: 0; }
+
+.marquee span {
+  position: relative; cursor: pointer; -webkit-user-drag: none;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--line), var(--line)) border-box;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .25s, color .25s;
+}
+.marquee span:hover,
+.marquee span:focus-visible {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad) border-box;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.marquee span:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.marquee span.fx-on,
+.marquee span.fx-on:hover {
+  background: linear-gradient(120deg, var(--indigo), var(--violet)) border-box; color: #fff;
+  transform: translateY(-4px); box-shadow: var(--shadow-lg);
+}
+.marquee.fx-dragging span { pointer-events: none; transform: none; box-shadow: none; }
+
+/* caption */
+.fx-caption {
+  margin-top: 18px; min-height: 28px; text-align: center;
+  font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+  padding-left: 16px; padding-right: 16px;
+}
+.fx-caption strong { color: var(--ink); font-weight: 600; }
+.fx-caption.fx-active { color: var(--ink-2); }
+.fx-caption.fx-active strong { color: var(--indigo); }
+
+/* spotlight */
+.skill-grid .skill-card { transition: opacity .35s var(--ease), border-color .3s, transform .3s var(--ease), box-shadow .3s var(--ease); }
+.skill-grid.fx-spot .skill-card:not(.fx-hit) { opacity: .35 !important; }
+.skill-grid.fx-spot .skill-card.fx-hit { border-color: var(--indigo); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.skill-card mark.fx-mark {
+  color: var(--ink); font-weight: 600; padding: 1px 5px; margin: 0 -1px; border-radius: 5px;
+  background: linear-gradient(90deg, rgba(79,70,229,.18), rgba(249,115,22,.28));
+  box-shadow: inset 0 -2px 0 var(--orange);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee span, .skill-grid .skill-card { transition-duration: .01s; }
+}

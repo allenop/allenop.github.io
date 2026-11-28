@@ -1,0 +1,67 @@
+/* fx-micro */
+/* 1. name wave */
+.fx-name { display: inline; cursor: default; }
+.fx-l { display: inline-block; will-change: transform; }
+.fx-l.fx-up { animation: fx-bounce .6s var(--ease) both; }
+@keyframes fx-bounce {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(var(--fx-amp, -12px)); color: var(--violet); }
+  60% { color: var(--orange); }
+  100% { transform: translateY(0); }
+}
+
+/* 2. decode */
+h2.fx-decoding { position: relative; color: transparent !important; -webkit-text-fill-color: transparent; }
+.fx-decode { -webkit-text-fill-color: currentColor; position: absolute; inset: 0; pointer-events: none; font: inherit; letter-spacing: inherit; white-space: normal; overflow: hidden; }
+
+/* 3. cursor */
+.fx-ring, .fx-dot { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 90; opacity: 0; transition: opacity .25s; }
+.fx-ring.on, .fx-dot.on { opacity: 1; }
+.fx-ring {
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(79, 70, 229, .55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(255, 255, 255, .25); background: rgba(79, 70, 229, 0); display: grid; place-items: center;
+  transition: opacity .25s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s, border-color .25s, border-radius .25s;
+}
+.fx-ring[data-mode="hot"] { border-color: rgba(124, 58, 237, .9) !important; background: rgba(124, 58, 237, .16) !important; width: 44px; height: 44px; margin: -8px 0 0 -8px; background: rgba(124, 58, 237, .12); border-color: rgba(124, 58, 237, .6); }
+.fx-ring[data-mode="drag"] { width: 60px; height: 60px; margin: -16px 0 0 -16px; background: rgba(79, 70, 229, .12); border-color: rgba(79, 70, 229, .7); }
+.fx-ring[data-mode="text"] { width: 3px; height: 26px; margin: 1px 0 0 12px; border-radius: 2px; border-color: transparent; background: rgba(79, 70, 229, .75); }
+.fx-ring.down { scale: .88; }
+.fx-ring-label { font: 500 11px/1 var(--font-mono); color: var(--indigo); opacity: 0; transition: opacity .2s; }
+.fx-ring[data-mode="drag"] .fx-ring-label { opacity: 1; }
+.fx-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+@media (hover: none), (pointer: coarse) { .fx-ring, .fx-dot { display: none !important; } }
+
+/* 4. ripple */
+.fx-rip-host { position: relative; overflow: hidden; }
+.nav-links a.fx-rip-host:not(.btn) { overflow: hidden; }
+.fx-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: currentColor; opacity: .22; transform: scale(0);
+  animation: fx-rip .65s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes fx-rip { to { transform: scale(1); opacity: 0; } }
+
+/* 5. timeline */
+@media (hover: hover) and (min-width: 721px) {
+  .t-item .t-card { transition: transform .3s var(--ease), box-shadow .3s, opacity .3s; }
+  .timeline.fx-tl-hover .t-item:not(.fx-tl-on) .t-card { opacity: .55; }
+  .t-item.fx-tl-on .t-dot { animation: fx-dot 1.1s ease-out infinite; border-color: var(--violet); }
+}
+@keyframes fx-dot {
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, .45); }
+  100% { box-shadow: 0 0 0 14px rgba(124, 58, 237, 0); }
+}
+
+/* 6. approach glow */
+.a-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(124, 58, 237, .10), transparent 55%);
+  opacity: 0; transition: opacity .3s;
+}
+.a-card:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ring, .fx-dot { display: none !important; }
+  .fx-ripple, .t-item.fx-tl-on .t-dot { animation: none; }
+  .fx-l.fx-up { animation-duration: .01s; }
+}

@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Allen H Snowlon · AI Fullstack Developer</title>
+  <meta name="description" content="Allen H Snowlon, AI full-stack developer in Chennai. Node.js, React, Angular and LLM apps with Claude and Gemini, including a platform live at 500+ railway stations." />
+  <meta name="theme-color" content="#f8f7f4" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Allen H Snowlon · AI Fullstack Developer" />
+  <meta property="og:description" content="Production AI & full-stack systems — live across 500+ railway stations." />
+  <meta property="og:url" content="https://allenop.github.io/" />
+  <meta property="og:site_name" content="Allen H Snowlon" />
+  <meta property="og:image" content="https://allenop.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Allen H Snowlon · AI Fullstack Developer" />
+  <meta name="twitter:description" content="Production AI and full-stack systems, live across 500+ railway stations." />
+  <meta name="twitter:image" content="https://allenop.github.io/assets/og.png" />
+  <link rel="canonical" href="https://allenop.github.io/" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Allen H Snowlon","jobTitle":"AI Fullstack Developer","url":"https://allenop.github.io/","email":"mailto:allensnowlon@gmail.com","telephone":"+91-6380594681","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"},"sameAs":["https://github.com/allenop"],"alumniOf":"SRM University","knowsAbout":["Node.js","React","Angular","Next.js","LLM integration","Claude API","Gemini API","Google Cloud Platform"]}
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'%3EAS%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fx-marquee.css" />
+  <link rel="stylesheet" href="fx-nav.css" />
+  <link rel="stylesheet" href="fx-micro.css" />
+  <link rel="stylesheet" href="fx-orb.css" />
+  <link rel="stylesheet" href="fx-ticket.css" />
+  <link rel="stylesheet" href="fx-hero.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Allen H Snowlon — home">
+        <span class="logo-mark">AS</span>
+        <span class="logo-text">Allen Snowlon<span class="dot">.</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#approach">Approach</a>
+        <a href="#skills">Skills</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.pdf" class="btn btn-small btn-dark" download>Resume</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas id="network" aria-hidden="true"></canvas>
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-chips reveal">
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              Open to AI &amp; full-stack roles
+            </div>
+            <div class="local-chip" aria-label="Local time in Chennai">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Chennai · <span id="localTime">IST</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Hi, I'm Allen.<br />
+            I build <span class="gradient-text">AI-powered products</span> that ship <span class="scribble">at scale.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 4, 180 10 S 270 20, 296 8"/></svg></span>
+          </h1>
+
+          <p class="hero-rotator reveal">
+            <span class="mono muted">&gt;</span>
+            <span id="rotator" class="rotator-text">AI Fullstack Developer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-sub reveal">
+            Senior full-stack developer in Chennai with nearly 5 years of experience across Node.js, React, Angular and
+            LLMs. Right now I'm shipping a railway announcement platform that's live in <strong>500+ stations</strong> and
+            a voice-based passenger-enquiry assistant powered by <strong>Claude &amp; Gemini</strong> on Google Cloud.
+          </p>
+
+          <div class="hero-cta reveal">
+            <a href="#work" class="btn btn-primary magnetic">
+              View my work
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="resume.pdf" class="btn btn-ghost magnetic" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+              Download resume
+            </a>
+            <button type="button" class="hero-k" id="heroK">
+              or press <kbd class="kbd-mod">Ctrl</kbd><kbd>K</kbd> to explore
+            </button>
+          </div>
+
+          <div class="hero-trust reveal">
+            <span class="trust-label">Shipped at</span>
+            <ul class="trust-list">
+              <li>Ninja Media Creation</li>
+              <li>Genval Consulting</li>
+              <li>LTIMindtree</li>
+              <li>Cartus <em>client</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap reveal">
+          <div class="orb" id="orb">
+            <div class="orb-top">
+              <span class="orb-status"><i class="orb-dot"></i><span id="orbState">Idle</span></span>
+              <span class="orb-name">Ask Allen <em>· answers from my resume</em></span>
+              <button type="button" class="orb-surprise" id="orbSurprise">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>
+                <span>Surprise me</span>
+              </button>
+            </div>
+            <div class="orb-stage">
+              <canvas id="orbCanvas" aria-hidden="true"></canvas>
+              <span class="orb-shape" id="orbShape">◌ idle sphere</span>
+              <span class="orb-hint">drag to spin</span>
+            </div>
+            <div class="orb-caption" aria-live="polite">
+              <p class="orb-q" id="orbQ"></p>
+              <p class="orb-a" id="orbA">Ask me anything about my work. I'll answer from my resume.</p>
+            </div>
+            <div class="orb-chips" id="orbChips">
+              <button type="button" data-q="What do you build?">What do you build?</button>
+              <button type="button" data-q="Tell me about the 500+ stations">The 500+ stations</button>
+              <button type="button" data-q="What's your stack?">Your stack</button>
+              <button type="button" data-q="How much experience do you have?">Experience</button>
+              <button type="button" data-q="Are you open to work?">Open to work?</button>
+            </div>
+            <form class="orb-ask" id="orbAsk" autocomplete="off">
+              <label for="orbInput" class="sr-only">Ask Allen a question</label>
+              <input id="orbInput" type="text" placeholder="Ask anything about my work…" enterkeyhint="send" />
+              <button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </form>
+          </div>
+          <div class="float-badge badge-1">
+            <span class="pulse-dot"></span>
+            <div><strong>Live</strong><small>500+ stations</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats" id="stats">
+          <div class="stats-track" aria-hidden="true"><span class="rail"></span><span class="train"></span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="500" data-suffix="+">0</span><span class="stat-label">railway stations live</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="5" data-prefix="~">0</span><span class="stat-label">years building for production</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="2">0</span><span class="stat-label">LLM APIs integrated</span></div>
+          <div class="stat reveal"><span class="stat-num" data-count="4">0</span><span class="stat-label">products delivered</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ DEPARTURES BOARD ============ -->
+    <section class="board-band" aria-label="Project departures board">
+      <div class="container">
+        <div class="board reveal" id="board">
+          <div class="board-head">
+            <div class="board-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 16l-2 5M16 16l2 5M7 19h10"/></svg>
+              <span>Departures</span>
+            </div>
+            <span class="board-sub">Platform 1 · Chennai</span>
+            <span class="board-clock" id="boardClock">--:--:-- IST</span>
+          </div>
+          <div class="board-scroll">
+            <table class="board-table">
+              <thead>
+                <tr><th scope="col">Year</th><th scope="col">Project</th><th scope="col">Stack</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="flap">2025</span></td><td><span class="flap">Railway announcements</span></td><td><span class="flap">Node · React</span></td><td class="st st-live"><i class="st-dot"></i><span class="flap" data-alt="500+ stn">Live</span></td></tr>
+                <tr><td><span class="flap">2025</span></td><td><span class="flap">AI voice assistant</span></td><td><span class="flap">Claude · Gemini</span></td><td class="st st-boarding"><i class="st-dot"></i><span class="flap" data-alt="On GCP">Boarding</span></td></tr>
+                <tr><td><span class="flap">2025</span></td><td><span class="flap">DOOH screen portal</span></td><td><span class="flap">Next · Django</span></td><td class="st st-arrived"><i class="st-dot"></i><span class="flap" data-alt="Delivered">Arrived</span></td></tr>
+                <tr><td><span class="flap">2024</span></td><td><span class="flap">JobPrep portal</span></td><td><span class="flap">Angular · Node</span></td><td class="st st-arrived"><i class="st-dot"></i><span class="flap" data-alt="Genval">Arrived</span></td></tr>
+                <tr><td><span class="flap">2024</span></td><td><span class="flap">AI &amp; ML program</span></td><td><span class="flap">Python · sklearn</span></td><td class="st st-arrived"><i class="st-dot"></i><span class="flap" data-alt="IIT-M RP">Arrived</span></td></tr>
+                <tr><td><span class="flap">2021</span></td><td><span class="flap">Cartus Online</span></td><td><span class="flap">Angular · TS</span></td><td class="st st-arrived"><i class="st-dot"></i><span class="flap" data-alt="LTIMindtree">Arrived</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="board-ticker">
+            <span class="ticker-label">Announcement</span>
+            <div class="ticker-view">
+              <div class="ticker-track">
+                <span><b lang="hi">यात्रीगण कृपया ध्यान दें</b> · Passengers, please note: Allen is open to AI and full-stack roles · The voice AI passenger assistant is now boarding on Google Cloud · Railway announcements are live at 500+ stations · </span>
+                <span aria-hidden="true"><b lang="hi">यात्रीगण कृपया ध्यान दें</b> · Passengers, please note: Allen is open to AI and full-stack roles · The voice AI passenger assistant is now boarding on Google Cloud · Railway announcements are live at 500+ stations · </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="board-legend">
+          <span><i class="st-dot live"></i>Live: in production</span>
+          <span><i class="st-dot boarding"></i>Boarding: in progress</span>
+          <span><i class="st-dot arrived"></i>Arrived: delivered</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Selected work</span>
+          <h2>Things I've built that real people use.</h2>
+          <p class="muted">Client work, so these previews are illustrative mockups, not real screenshots or data.</p>
+        </div>
+
+        <div class="projects">
+          <!-- Railway -->
+          <article class="project tilt reveal">
+            <div class="viz viz-rail">
+              <div class="viz-top">
+                <span class="on-air"><i></i>ON AIR</span>
+                <span class="mono small">PF 3 · 10:42</span>
+              </div>
+              <div class="wave" data-bars="40" aria-hidden="true"></div>
+              <div class="langs" aria-hidden="true">
+                <span lang="hi">हिन्दी</span><span>English</span><span>+ regional</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Ninja Media Creation · 2025 – now</span>
+              <h3>Centralized Railway Announcement Platform</h3>
+              <p>Node.js microservices and React interfaces for composing, scheduling and broadcasting station announcements in Hindi, English and regional languages, all from one central app.</p>
+              <div class="impact"><strong>500+</strong> stations live, served by a single centralized application</div>
+              <ul class="tags"><li>Node.js</li><li>Microservices</li><li>React</li><li>Scheduling</li><li>Multi-language</li></ul>
+            </div>
+          </article>
+
+          <!-- Voice assistant -->
+          <article class="project tilt reveal">
+            <div class="viz viz-voice" aria-hidden="true">
+              <div class="voice-top">
+                <span class="vstatus">
+                  <span class="vs vs-listen"><i class="vdot rec"></i>Listening</span>
+                  <span class="vs vs-think"><i class="vdot think"></i>Thinking</span>
+                  <span class="vs vs-speak"><i class="vdot speak"></i>Speaking</span>
+                </span>
+                <span class="mono small">voice · real time</span>
+              </div>
+              <div class="voice-stage">
+                <div class="vavatar">
+                  <span class="vring"></span><span class="vring r2"></span>
+                  <svg class="vicon vmic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg>
+                  <span class="vicon vai">✦</span>
+                </div>
+                <div class="vwaves">
+                  <div class="wave w-user" data-bars="30"></div>
+                  <div class="vthink"><i></i><i></i><i></i></div>
+                  <div class="wave w-bot" data-bars="30"></div>
+                </div>
+              </div>
+              <div class="voice-caps">
+                <p class="vcap vcap-user"><b>Passenger</b>"Is train 12658 running on time?"</p>
+                <p class="vcap vcap-bot"><b>Assistant</b>Yes, it's on schedule. Platform 4 at 22:40.</p>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Ninja Media Creation · 2025 – now</span>
+              <h3>AI Voice Assistant for Passenger Enquiry</h3>
+              <p>A voice-based LLM assistant that answers passenger questions in real time: passengers ask out loud and hear the answer back. I built the Node.js conversational backend and the React interface, deployed on Google Cloud.</p>
+              <div class="impact"><strong>Voice in, voice out</strong>, powered by Claude + Gemini APIs</div>
+              <ul class="tags"><li>Voice AI</li><li>Claude API</li><li>Gemini API</li><li>Node.js</li><li>React</li><li>GCP</li></ul>
+            </div>
+          </article>
+
+          <!-- DOOH -->
+          <article class="project tilt reveal">
+            <div class="viz viz-dooh" aria-hidden="true">
+              <div class="dooh-scene">
+                <div class="billboard">
+                  <div class="bb-screen">
+                    <div class="ad ad1"><b>Mega sale</b><span>Up to 50% off</span></div>
+                    <div class="ad ad2"><b>New arrivals</b><span>This weekend only</span></div>
+                    <div class="ad ad3"><b>Fresh brew</b><span>Open from 7 am</span></div>
+                    <i class="bb-pixels"></i>
+                  </div>
+                  <div class="bb-pole"></div>
+                </div>
+                <div class="dooh-panel">
+                  <div class="dp-head"><span class="sync-dot"></span>Screen 04 · online</div>
+                  <ol class="playlist">
+                    <li class="pl pl1"><span>Mega sale</span><em>0:15</em></li>
+                    <li class="pl pl2"><span>New arrivals</span><em>0:10</em></li>
+                    <li class="pl pl3"><span>Fresh brew</span><em>0:12</em></li>
+                  </ol>
+                  <div class="dp-bar"><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Ninja Media Creation · 2025 – now</span>
+              <h3>DOOH Screen Portal</h3>
+              <p>A central app for managing digital out-of-home LED video screens and the video content playing on them, with a Next.js front end and Python Django services.</p>
+              <div class="impact"><strong>One dashboard</strong> for every screen and its content</div>
+              <ul class="tags"><li>Next.js</li><li>Python</li><li>Django</li><li>Media</li></ul>
+            </div>
+          </article>
+
+          <!-- JobPrep -->
+          <article class="project tilt reveal">
+            <div class="viz viz-jobs" aria-hidden="true">
+              <div class="prep">
+                <div class="prep-row"><span>Resume review</span><b style="--w:100%"></b></div>
+                <div class="prep-row"><span>Aptitude</span><b style="--w:78%"></b></div>
+                <div class="prep-row"><span>Mock interview</span><b style="--w:56%"></b></div>
+                <div class="prep-row"><span>Coding round</span><b style="--w:34%"></b></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Genval Consulting Group · 2024 – 2025</span>
+              <h3>JobPrep Portal</h3>
+              <p>Primary developer on an Angular and Node.js web platform. I owned UI features, REST endpoints and backend services end to end.</p>
+              <div class="impact"><strong>End-to-end</strong> ownership, from UI to API to services</div>
+              <ul class="tags"><li>Angular</li><li>Node.js</li><li>REST APIs</li><li>TypeScript</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Personal projects -->
+        <div class="lab-head reveal">
+          <span class="eyebrow">Personal projects</span>
+          <h3 class="sub-title">Things I build on my own time.</h3>
+        </div>
+
+        <article class="lab-card reveal" id="lab">
+          <div class="lab-view" id="labView">
+            <div class="lab-ui lab-actions" role="group" aria-label="Villa controls">
+              <button type="button" data-explode aria-pressed="false">Explode</button>
+              <button type="button" data-rebuild>Rebuild</button>
+            </div>
+            <div class="lab-ui lab-modes" role="group" aria-label="Render mode">
+              <button type="button" data-mode="shaded" aria-pressed="true">Shaded</button>
+              <button type="button" data-mode="wire" aria-pressed="false">Wireframe</button>
+              <button type="button" data-mode="clay" aria-pressed="false">Clay</button>
+              <button type="button" class="night-btn" data-night aria-pressed="false">Night</button>
+            </div>
+            <div class="lab-ui lab-stats" id="labStats"></div>
+            <p class="lab-status" id="labStatus" aria-live="polite">Loading 3D scene…</p>
+          </div>
+          <div class="project-body">
+            <span class="project-meta">Personal project · Three.js</span>
+            <h3>3D Modern Villa</h3>
+            <p>A modern villa concept modelled and rendered in the browser with Three.js and WebGL. Every piece is built from code (geometry, materials, lighting and soft shadows), with no imported model files.</p>
+            <div class="impact"><strong>Live demo:</strong> drag to rotate, explode the villa into layers, hover a part to see its name, switch render modes, turn on night lighting, and replay the build animation.</div>
+            <ul class="tags"><li>Three.js</li><li>WebGL</li><li>3D modelling</li><li>Lighting &amp; shadows</li><li>Interactive 3D</li><li>JavaScript</li></ul>
+            <a class="lab-link" href="https://github.com/allenop" target="_blank" rel="noopener">
+              More on GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Experience</span>
+          <h2>Where I've been shipping.</h2>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="t-item reveal">
+            <span class="t-dot"></span>
+            <div class="t-card">
+              <div class="t-top"><h3>Senior Full Stack Developer</h3><span class="t-date">Aug 2025 – Present</span></div>
+              <p class="t-org">Ninja Media Creation</p>
+              <ul>
+                <li>Delivered the railway announcement platform (live at 500+ stations) and the DOOH portal; now building the voice-based LLM passenger assistant.</li>
+                <li>Break epics down into deliverable features, define solution designs and lead code reviews.</li>
+                <li>Mentor junior developers; own demo content; report status and escalate to leadership; back up the dev lead.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="t-item reveal">
+            <span class="t-dot"></span>
+            <div class="t-card">
+              <div class="t-top"><h3>Full Stack Developer</h3><span class="t-date">Jul 2024 – Aug 2025</span></div>
+              <p class="t-org">Genval Consulting Group</p>
+              <ul><li>Primary developer on the JobPrep Portal (Angular + Node.js), owning UI, REST endpoints and backend services.</li></ul>
+            </div>
+          </li>
+          <li class="t-item reveal">
+            <span class="t-dot"></span>
+            <div class="t-card">
+              <div class="t-top"><h3>Professional Upskilling: AI &amp; ML</h3><span class="t-date">Jan 2024 – Jun 2024</span></div>
+              <p class="t-org">GUVI · IIT Madras Research Park</p>
+              <ul><li>Completed Data Science with AI &amp; Machine Learning: Python, Pandas, scikit-learn and ML model development.</li></ul>
+            </div>
+          </li>
+          <li class="t-item reveal">
+            <span class="t-dot"></span>
+            <div class="t-card">
+              <div class="t-top"><h3>Web Developer, Front End</h3><span class="t-date">Jul 2021 – Dec 2023</span></div>
+              <p class="t-org">LTIMindtree · Client: Cartus</p>
+              <ul><li>Delivered Angular and TypeScript features for Cartus Online, the client's customer-facing global relocation portal.</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How I work</span>
+          <h2>More than writing code.</h2>
+        </div>
+        <div class="approach">
+          <div class="a-card reveal">
+            <div class="a-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>Solution design</h3>
+            <p>I break epics into features a team can deliver and design the solution before anyone writes code.</p>
+          </div>
+          <div class="a-card reveal">
+            <div class="a-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
+            <h3>Code quality</h3>
+            <p>I lead code reviews with constructive feedback that keeps the team on best development practices.</p>
+          </div>
+          <div class="a-card reveal">
+            <div class="a-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a3 3 0 100-6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div>
+            <h3>Mentoring &amp; delivery</h3>
+            <p>I mentor junior developers, keep knowledge moving across the team and keep stakeholders up to date.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Toolbox</span>
+          <h2>The stack I reach for.</h2>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Node.js</span><span>React</span><span>Angular</span><span>Next.js</span><span>TypeScript</span><span>Claude API</span><span>Gemini API</span><span>Google Cloud</span><span>Python</span><span>Django</span><span>GraphQL</span><span>MongoDB</span><span>PostgreSQL</span><span>Docker</span><span>Three.js</span>
+        </div>
+      </div>
+      <div class="marquee reverse" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Express.js</span><span>Microservices</span><span>REST APIs</span><span>Redux</span><span>MySQL</span><span>Jest</span><span>Jasmine/Karma</span><span>CI/CD</span><span>Git</span><span>Postman</span><span>JIRA</span><span>Agile Scrum</span><span>Pandas</span><span>scikit-learn</span><span>HTML5 &amp; CSS3</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="skill-grid">
+          <div class="skill-card reveal"><h3>AI &amp; Cloud</h3><p>LLM integration (Claude API, Gemini API), Google Cloud Platform</p></div>
+          <div class="skill-card reveal"><h3>Backend</h3><p>Node.js, Express.js, Python Django, REST APIs, microservices, GraphQL</p></div>
+          <div class="skill-card reveal"><h3>Front end</h3><p>React, Next.js, Angular, Redux, Three.js, responsive &amp; cross-browser UI</p></div>
+          <div class="skill-card reveal"><h3>Languages</h3><p>JavaScript, TypeScript, Python, SQL, HTML5, CSS3</p></div>
+          <div class="skill-card reveal"><h3>Databases</h3><p>MongoDB, PostgreSQL, MySQL</p></div>
+          <div class="skill-card reveal"><h3>Tools</h3><p>Git, Docker, CI/CD, Jest, Jasmine/Karma, Postman, JIRA, Agile Scrum</p></div>
+        </div>
+
+        <div class="edu reveal">
+          <div class="edu-item">
+            <span class="edu-year">2017 – 2021</span>
+            <div><strong>B.E. Computer Science Engineering</strong><span class="muted">SRM University · CGPA 7.6 / 10</span></div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-year">2024</span>
+            <div><strong>Data Science with AI &amp; Machine Learning</strong><span class="muted">GUVI · IIT Madras Research Park</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TERMINAL ============ -->
+    <section class="section" id="terminal">
+      <div class="container term-grid">
+        <div class="term-intro reveal">
+          <span class="eyebrow">Command line</span>
+          <h2>Prefer a terminal?</h2>
+          <p class="muted">Type a command, or ask a question like <em>"what did you build with Claude?"</em> The answers come from my resume. They're scripted, so there's no AI running here.</p>
+          <div class="term-chips" id="termChips">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="ai">ai</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="experience">experience</button>
+            <button type="button" data-cmd="sudo hire allen">sudo hire allen</button>
+          </div>
+        </div>
+        <div class="term reveal" id="term">
+          <div class="code-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mono">allen@portfolio: ~</span>
+          </div>
+          <div class="term-body" id="termBody">
+            <div class="term-log" id="termLog" role="log" aria-live="polite"></div>
+            <form class="term-form" id="termForm" autocomplete="off">
+              <label for="termInput" class="sr-only">Terminal command</label>
+              <span class="t-prompt" aria-hidden="true"><b>allen</b>@portfolio:<i>~</i>$</span>
+              <input id="termInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="type help" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head contact-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's build something that ships.</h2>
+          <p class="muted">I'm open to AI and full-stack roles. Here's your ticket: pick a way to board.</p>
+        </div>
+
+        <div class="ticket reveal" id="ticket">
+          <div class="tk-main">
+            <div class="tk-top">
+              <span class="tk-brand"><i></i>Allen Express</span>
+              <span class="tk-type">Open ticket · No expiry</span>
+            </div>
+
+            <div class="tk-route">
+              <div class="tk-stop">
+                <small>From</small>
+                <strong>Your team</strong>
+                <em>Anywhere</em>
+              </div>
+              <div class="tk-line" aria-hidden="true">
+                <span class="tk-train"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 16l-2 5M16 16l2 5M7 19h10"/></svg></span>
+              </div>
+              <div class="tk-stop tk-to">
+                <small>To</small>
+                <strong>Allen H Snowlon</strong>
+                <em>Chennai, IN · IST</em>
+              </div>
+            </div>
+
+            <dl class="tk-meta">
+              <div><dt>Passenger</dt><dd>Recruiter / hiring team</dd></div>
+              <div><dt>Class</dt><dd>Full-time · AI / full-stack</dd></div>
+              <div><dt>Departs</dt><dd>When you're ready</dd></div>
+              <div><dt>Platform</dt><dd>1</dd></div>
+            </dl>
+
+            <div class="tk-actions">
+              <button class="btn btn-primary magnetic" id="copyEmail" data-email="allensnowlon@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <span>allensnowlon@gmail.com</span>
+              </button>
+              <a class="btn btn-whatsapp magnetic" href="https://wa.me/916380594681?text=Hi%20Allen%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/><path d="M9 8.5c0 3 2.5 5.8 5.5 6.5l1.2-1.4-1.8-.9-.8.8a4.5 4.5 0 01-2.4-2.4l.8-.8-.9-1.8z"/></svg>
+                Chat on WhatsApp
+              </a>
+              <button class="btn btn-ghost magnetic" id="copyPhone" data-phone="+91 63805 94681">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+                <span>+91 63805 94681</span>
+              </button>
+              <a class="btn btn-ghost magnetic" href="https://github.com/allenop" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                GitHub
+              </a>
+              <a class="btn btn-ghost magnetic" href="resume.pdf" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+                Resume
+              </a>
+            </div>
+          </div>
+
+          <div class="tk-stub">
+            <small>Boarding pass</small>
+            <strong class="tk-seat">Seat 1A</strong>
+            <div class="tk-barcode" aria-hidden="true"></div>
+            <span class="tk-code">AS · 2026 · 500</span>
+            <button type="button" class="tk-punch" id="tkPunch" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              <span>Punch ticket</span>
+            </button>
+            <span class="tk-stamp" aria-hidden="true">Boarded ✓</span>
+            <span class="tk-hole" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Allen H Snowlon</span>
+      <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false">Pause animations</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script src="fx-marquee.js"></script>
+  <script src="fx-nav.js"></script>
+  <script src="fx-micro.js"></script>
+  <script src="fx-orb.js"></script>
+  <script src="fx-ticket.js"></script>
+  <script src="fx-hero.js"></script>
+</body>
+</html>
