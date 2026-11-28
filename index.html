@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="fx-orb.css" />
   <link rel="stylesheet" href="fx-ticket.css" />
   <link rel="stylesheet" href="fx-hero.css" />
+  <link rel="stylesheet" href="fx-work.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -232,114 +233,130 @@
           <p class="muted">Client work, so these previews are illustrative mockups, not real screenshots or data.</p>
         </div>
 
-        <div class="projects">
+        <div class="projects fxw-grid">
           <!-- Railway -->
-          <article class="project tilt reveal">
-            <div class="viz viz-rail">
-              <div class="viz-top">
-                <span class="on-air"><i></i>ON AIR</span>
-                <span class="mono small">PF 3 · 10:42</span>
+          <article class="project fxw" data-accent="indigo">
+            <div class="fxw-inner">
+              <div class="fxw-face fxw-front">
+                <div class="viz viz-rail">
+                  <div class="viz-top">
+                    <span class="on-air"><i></i>ON AIR</span>
+                    <span class="mono small">PF 3 · 10:42</span>
+                  </div>
+                  <div class="wave" data-bars="40" aria-hidden="true"></div>
+                  <div class="langs" aria-hidden="true">
+                    <span lang="hi">हिन्दी</span><span>English</span><span>+ regional</span>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="fxw-head"><span class="fxw-num" aria-hidden="true">01</span><span class="project-meta">Ninja Media Creation · 2025 – now</span></div>
+                  <h3>Centralized Railway Announcement Platform</h3>
+                  <p>Node.js microservices and React interfaces for composing, scheduling and broadcasting station announcements in Hindi, English and regional languages, all from one central app.</p>
+                  <div class="impact"><strong>500+</strong> stations live, served by a single centralized application</div>
+                  <ul class="tags"><li>Node.js</li><li>Microservices</li><li>React</li><li>Scheduling</li><li>Multi-language</li></ul>
+                </div>
               </div>
-              <div class="wave" data-bars="40" aria-hidden="true"></div>
-              <div class="langs" aria-hidden="true">
-                <span lang="hi">हिन्दी</span><span>English</span><span>+ regional</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-meta">Ninja Media Creation · 2025 – now</span>
-              <h3>Centralized Railway Announcement Platform</h3>
-              <p>Node.js microservices and React interfaces for composing, scheduling and broadcasting station announcements in Hindi, English and regional languages, all from one central app.</p>
-              <div class="impact"><strong>500+</strong> stations live, served by a single centralized application</div>
-              <ul class="tags"><li>Node.js</li><li>Microservices</li><li>React</li><li>Scheduling</li><li>Multi-language</li></ul>
             </div>
           </article>
 
           <!-- Voice assistant -->
-          <article class="project tilt reveal">
-            <div class="viz viz-voice" aria-hidden="true">
-              <div class="voice-top">
-                <span class="vstatus">
-                  <span class="vs vs-listen"><i class="vdot rec"></i>Listening</span>
-                  <span class="vs vs-think"><i class="vdot think"></i>Thinking</span>
-                  <span class="vs vs-speak"><i class="vdot speak"></i>Speaking</span>
-                </span>
-                <span class="mono small">voice · real time</span>
-              </div>
-              <div class="voice-stage">
-                <div class="vavatar">
-                  <span class="vring"></span><span class="vring r2"></span>
-                  <svg class="vicon vmic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg>
-                  <span class="vicon vai">✦</span>
+          <article class="project fxw" data-accent="cyan">
+            <div class="fxw-inner">
+              <div class="fxw-face fxw-front">
+                <div class="viz viz-voice" aria-hidden="true">
+                  <div class="voice-top">
+                    <span class="vstatus">
+                      <span class="vs vs-listen"><i class="vdot rec"></i>Listening</span>
+                      <span class="vs vs-think"><i class="vdot think"></i>Thinking</span>
+                      <span class="vs vs-speak"><i class="vdot speak"></i>Speaking</span>
+                    </span>
+                    <span class="mono small">voice · real time</span>
+                  </div>
+                  <div class="voice-stage">
+                    <div class="vavatar">
+                      <span class="vring"></span><span class="vring r2"></span>
+                      <svg class="vicon vmic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></svg>
+                      <span class="vicon vai">✦</span>
+                    </div>
+                    <div class="vwaves">
+                      <div class="wave w-user" data-bars="30"></div>
+                      <div class="vthink"><i></i><i></i><i></i></div>
+                      <div class="wave w-bot" data-bars="30"></div>
+                    </div>
+                  </div>
+                  <div class="voice-caps">
+                    <p class="vcap vcap-user"><b>Passenger</b>"Is train 12658 running on time?"</p>
+                    <p class="vcap vcap-bot"><b>Assistant</b>Yes, it's on schedule. Platform 4 at 22:40.</p>
+                  </div>
                 </div>
-                <div class="vwaves">
-                  <div class="wave w-user" data-bars="30"></div>
-                  <div class="vthink"><i></i><i></i><i></i></div>
-                  <div class="wave w-bot" data-bars="30"></div>
+                <div class="project-body">
+                  <div class="fxw-head"><span class="fxw-num" aria-hidden="true">02</span><span class="project-meta">Ninja Media Creation · 2025 – now</span></div>
+                  <h3>AI Voice Assistant for Passenger Enquiry</h3>
+                  <p>A voice-based LLM assistant that answers passenger questions in real time: passengers ask out loud and hear the answer back. I built the Node.js conversational backend and the React interface, deployed on Google Cloud.</p>
+                  <div class="impact"><strong>Voice in, voice out</strong>, powered by Claude + Gemini APIs</div>
+                  <ul class="tags"><li>Voice AI</li><li>Claude API</li><li>Gemini API</li><li>Node.js</li><li>React</li><li>GCP</li></ul>
                 </div>
               </div>
-              <div class="voice-caps">
-                <p class="vcap vcap-user"><b>Passenger</b>"Is train 12658 running on time?"</p>
-                <p class="vcap vcap-bot"><b>Assistant</b>Yes, it's on schedule. Platform 4 at 22:40.</p>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-meta">Ninja Media Creation · 2025 – now</span>
-              <h3>AI Voice Assistant for Passenger Enquiry</h3>
-              <p>A voice-based LLM assistant that answers passenger questions in real time: passengers ask out loud and hear the answer back. I built the Node.js conversational backend and the React interface, deployed on Google Cloud.</p>
-              <div class="impact"><strong>Voice in, voice out</strong>, powered by Claude + Gemini APIs</div>
-              <ul class="tags"><li>Voice AI</li><li>Claude API</li><li>Gemini API</li><li>Node.js</li><li>React</li><li>GCP</li></ul>
             </div>
           </article>
 
           <!-- DOOH -->
-          <article class="project tilt reveal">
-            <div class="viz viz-dooh" aria-hidden="true">
-              <div class="dooh-scene">
-                <div class="billboard">
-                  <div class="bb-screen">
-                    <div class="ad ad1"><b>Mega sale</b><span>Up to 50% off</span></div>
-                    <div class="ad ad2"><b>New arrivals</b><span>This weekend only</span></div>
-                    <div class="ad ad3"><b>Fresh brew</b><span>Open from 7 am</span></div>
-                    <i class="bb-pixels"></i>
+          <article class="project fxw" data-accent="violet">
+            <div class="fxw-inner">
+              <div class="fxw-face fxw-front">
+                <div class="viz viz-dooh" aria-hidden="true">
+                  <div class="dooh-scene">
+                    <div class="billboard">
+                      <div class="bb-screen">
+                        <div class="ad ad1"><b>Mega sale</b><span>Up to 50% off</span></div>
+                        <div class="ad ad2"><b>New arrivals</b><span>This weekend only</span></div>
+                        <div class="ad ad3"><b>Fresh brew</b><span>Open from 7 am</span></div>
+                        <i class="bb-pixels"></i>
+                      </div>
+                      <div class="bb-pole"></div>
+                    </div>
+                    <div class="dooh-panel">
+                      <div class="dp-head"><span class="sync-dot"></span>Screen 04 · online</div>
+                      <ol class="playlist">
+                        <li class="pl pl1"><span>Mega sale</span><em>0:15</em></li>
+                        <li class="pl pl2"><span>New arrivals</span><em>0:10</em></li>
+                        <li class="pl pl3"><span>Fresh brew</span><em>0:12</em></li>
+                      </ol>
+                      <div class="dp-bar"><span></span></div>
+                    </div>
                   </div>
-                  <div class="bb-pole"></div>
                 </div>
-                <div class="dooh-panel">
-                  <div class="dp-head"><span class="sync-dot"></span>Screen 04 · online</div>
-                  <ol class="playlist">
-                    <li class="pl pl1"><span>Mega sale</span><em>0:15</em></li>
-                    <li class="pl pl2"><span>New arrivals</span><em>0:10</em></li>
-                    <li class="pl pl3"><span>Fresh brew</span><em>0:12</em></li>
-                  </ol>
-                  <div class="dp-bar"><span></span></div>
+                <div class="project-body">
+                  <div class="fxw-head"><span class="fxw-num" aria-hidden="true">03</span><span class="project-meta">Ninja Media Creation · 2025 – now</span></div>
+                  <h3>DOOH Screen Portal</h3>
+                  <p>A central app for managing digital out-of-home LED video screens and the video content playing on them, with a Next.js front end and Python Django services.</p>
+                  <div class="impact"><strong>One dashboard</strong> for every screen and its content</div>
+                  <ul class="tags"><li>Next.js</li><li>Python</li><li>Django</li><li>Media</li></ul>
                 </div>
               </div>
-            </div>
-            <div class="project-body">
-              <span class="project-meta">Ninja Media Creation · 2025 – now</span>
-              <h3>DOOH Screen Portal</h3>
-              <p>A central app for managing digital out-of-home LED video screens and the video content playing on them, with a Next.js front end and Python Django services.</p>
-              <div class="impact"><strong>One dashboard</strong> for every screen and its content</div>
-              <ul class="tags"><li>Next.js</li><li>Python</li><li>Django</li><li>Media</li></ul>
             </div>
           </article>
 
           <!-- JobPrep -->
-          <article class="project tilt reveal">
-            <div class="viz viz-jobs" aria-hidden="true">
-              <div class="prep">
-                <div class="prep-row"><span>Resume review</span><b style="--w:100%"></b></div>
-                <div class="prep-row"><span>Aptitude</span><b style="--w:78%"></b></div>
-                <div class="prep-row"><span>Mock interview</span><b style="--w:56%"></b></div>
-                <div class="prep-row"><span>Coding round</span><b style="--w:34%"></b></div>
+          <article class="project fxw" data-accent="orange">
+            <div class="fxw-inner">
+              <div class="fxw-face fxw-front">
+                <div class="viz viz-jobs" aria-hidden="true">
+                  <div class="prep">
+                    <div class="prep-row"><span>Resume review</span><b style="--w:100%"></b></div>
+                    <div class="prep-row"><span>Aptitude</span><b style="--w:78%"></b></div>
+                    <div class="prep-row"><span>Mock interview</span><b style="--w:56%"></b></div>
+                    <div class="prep-row"><span>Coding round</span><b style="--w:34%"></b></div>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="fxw-head"><span class="fxw-num" aria-hidden="true">04</span><span class="project-meta">Genval Consulting Group · 2024 – 2025</span></div>
+                  <h3>JobPrep Portal</h3>
+                  <p>Primary developer on an Angular and Node.js web platform. I owned UI features, REST endpoints and backend services end to end.</p>
+                  <div class="impact"><strong>End-to-end</strong> ownership, from UI to API to services</div>
+                  <ul class="tags"><li>Angular</li><li>Node.js</li><li>REST APIs</li><li>TypeScript</li></ul>
+                </div>
               </div>
-            </div>
-            <div class="project-body">
-              <span class="project-meta">Genval Consulting Group · 2024 – 2025</span>
-              <h3>JobPrep Portal</h3>
-              <p>Primary developer on an Angular and Node.js web platform. I owned UI features, REST endpoints and backend services end to end.</p>
-              <div class="impact"><strong>End-to-end</strong> ownership, from UI to API to services</div>
-              <ul class="tags"><li>Angular</li><li>Node.js</li><li>REST APIs</li><li>TypeScript</li></ul>
             </div>
           </article>
         </div>
@@ -628,5 +645,6 @@
   <script src="fx-orb.js"></script>
   <script src="fx-ticket.js"></script>
   <script src="fx-hero.js"></script>
+  <script src="fx-work.js"></script>
 </body>
 </html>
