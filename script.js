@@ -75,22 +75,29 @@
   const tItems = $$(".t-item");
 
   const onScroll = () => {
+    // read all geometry first, then write, so the browser never has to re-run layout mid-frame
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    const tr = timeline ? timeline.getBoundingClientRect() : null;
+    const lit = timeline ? tItems.map((item) => item.getBoundingClientRect().top + 30 < vh * 0.6) : [];
+
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle("scrolled", y > 20);
-
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
+    if (tr) {
+      const p = Math.min(1, Math.max(0, (vh * 0.6 - tr.top) / tr.height));
       timeline.style.setProperty("--progress", p.toFixed(3));
-      tItems.forEach((item) => {
-        const dot = item.getBoundingClientRect().top + 30;
-        item.classList.toggle("lit", dot < vh * 0.6);
-      });
+      tItems.forEach((item, i) => item.classList.toggle("lit", lit[i]));
     }
   };
+  // html.is-scrolling is on while a scroll is in flight: heavy canvases ease off and
+  // content ignores the pointer, so hover effects don't fire under a still mouse
+  let scrollEnd = 0;
+  window.addEventListener("scroll", () => {
+    if (!root.classList.contains("is-scrolling")) root.classList.add("is-scrolling");
+    clearTimeout(scrollEnd);
+    scrollEnd = setTimeout(() => root.classList.remove("is-scrolling"), 160);
+  }, { passive: true });
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (ticking) return;
@@ -623,7 +630,7 @@
 
     const initLab = (THREE) => {
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.domElement.setAttribute("aria-hidden", "true");
@@ -996,6 +1003,11 @@
           built = done;
           exDirty = false;
         }
+        // hold the last frame while the page is scrolling past (the scene is static then)
+        if (built && !exDirty && root.classList.contains("is-scrolling")) {
+          raf = visible && !document.hidden ? requestAnimationFrame(frame) : null;
+          return;
+        }
         if (pointer && !dragging) pick();
         if (!reduceMotion) current.update(t);
         renderer.render(scene, camera);
@@ -1127,8 +1139,11 @@
       if (!reduceMotion && Math.random() < 0.025 * f && pulses.length < 8) spawnPulse();
     };
 
+    let odd = false;
     const loop = (now) => {
-      draw(now);
+      // half rate while scrolling (motion is time-based, so speed is unchanged)
+      odd = !odd;
+      if (!(odd && root.classList.contains("is-scrolling"))) draw(now);
       raf = visible && !document.hidden ? requestAnimationFrame(loop) : null;
     };
     const start = () => { if (!raf && !reduceMotion) raf = requestAnimationFrame(loop); };

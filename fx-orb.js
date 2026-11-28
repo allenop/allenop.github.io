@@ -788,8 +788,11 @@
   };
 
   let raf = null, visible = true;
+  let odd = false;
   const loop = (now) => {
-    draw(now);
+    // half rate while the page is scrolling (motion is time-based, so speed is unchanged)
+    odd = !odd;
+    if (!(odd && document.documentElement.classList.contains("is-scrolling"))) draw(now);
     raf = visible && !document.hidden ? requestAnimationFrame(loop) : null;
   };
   const start = () => { if (!raf && !reduceMotion) raf = requestAnimationFrame(loop); };
