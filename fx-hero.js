@@ -54,7 +54,7 @@
     const inLine = () => getComputedStyle(track).display !== "none";
 
     let visible = true, raf = null, t0 = performance.now(), cycleIdx = 0, cycleTimer = null;
-    const LOOP = 7000; // ms per run, including a pause off-screen
+    const LOOP = 10000; // ms per run, including a pause off-screen
     let pausedAt = 0;
     const frame = (now) => {
       if (document.documentElement.classList.contains("motion-paused")) {
@@ -111,8 +111,8 @@
   if (finePointer && !reduceMotion) {
     let tx = 0, ty = 0, cx = 0, cy = 0, pr = null;
     const ease = () => {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
+      cx += (tx - cx) * 0.045;
+      cy += (ty - cy) * 0.045;
       hero.style.setProperty("--px", cx.toFixed(3));
       hero.style.setProperty("--py", cy.toFixed(3));
       pr = Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(ease) : null;
